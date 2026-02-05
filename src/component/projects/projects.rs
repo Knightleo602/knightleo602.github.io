@@ -1,12 +1,9 @@
-use crate::action::EventResult;
 use crate::component::util::create_link;
 use crate::component::Component;
 use ratatui::layout::{Constraint, Direction, Layout, Rect};
 use ratatui::text::{Line, ToLine};
 use ratatui::widgets::{Block, BorderType, Borders, Paragraph, Wrap};
 use ratatui::Frame;
-use ratzilla::event::{KeyCode, KeyEvent};
-use tui_scrollview::ScrollViewState;
 
 type Project = (&'static str, &'static str, &'static str);
 
@@ -52,20 +49,9 @@ const N_PROJECTS: usize = 5;
 const PROJECTS: [Project; N_PROJECTS] = [GUITARINO, TICTACTOE, TEXTI, DESEJO_DIVINO, MINESWEEPER];
 
 #[derive(Default)]
-pub struct ProjectsComponent {
-    scroll_view_state: ScrollViewState,
-}
+pub struct ProjectsComponent;
 
 impl Component for ProjectsComponent {
-    fn receive_input_event(&mut self, key_event: &KeyEvent) -> EventResult {
-        match key_event.code {
-            KeyCode::Up => self.scroll_view_state.scroll_up(),
-            KeyCode::Down => self.scroll_view_state.scroll_down(),
-            _ => {}
-        };
-        EventResult::Noop
-    }
-
     fn render(&mut self, frame: &mut Frame, rect: Rect) {
         let layouts: [Rect; N_PROJECTS + 2] = Layout::default()
             .direction(Direction::Vertical)
