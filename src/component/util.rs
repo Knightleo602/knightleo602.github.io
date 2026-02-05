@@ -1,8 +1,8 @@
+use crate::app::LINK_COLOR;
 use ratatui::layout::{Constraint, Flex, Layout, Rect};
 use ratatui::prelude::Modifier;
 use ratatui::style::Stylize;
 use ratatui::text::Span;
-use crate::app::LINK_COLOR;
 
 pub fn center_horizontally(area: Rect, constraint: Constraint) -> Rect {
     let [area] = Layout::horizontal([constraint])
@@ -35,7 +35,7 @@ pub fn end(area: Rect, constraint: Constraint) -> Rect {
     area
 }
 
-pub fn create_link(url: &str) -> Span {
+pub fn create_link(url: &'_ str) -> Span<'_> {
     Span::raw(url)
         .add_modifier(Modifier::SLOW_BLINK)
         .underlined()
@@ -47,7 +47,7 @@ pub trait SelectableComponent {
     fn selectable(self) -> Self;
 }
 
-impl <'a, T: Stylize<'a, T>> SelectableComponent for T {
+impl<'a, T: Stylize<'a, T>> SelectableComponent for T {
     fn selectable(self) -> Self {
         self.light_yellow()
     }
