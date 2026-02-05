@@ -6,7 +6,6 @@ use ratzilla::event::{KeyEvent, MouseEvent};
 pub mod home;
 pub mod util;
 pub mod button;
-pub mod about;
 pub mod projects;
 
 pub trait Component {

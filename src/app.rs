@@ -1,6 +1,6 @@
 use crate::action::EventResult;
-use crate::component::home::home::HomeComponent;
-use crate::component::projects::projects::ProjectsComponent;
+use crate::component::home::home_component::HomeComponent;
+use crate::component::projects::projects_component::ProjectsComponent;
 use crate::component::util::{center_horizontally, center_vertically, end};
 use crate::component::Component;
 use ratatui::layout::{Constraint, Direction, Layout};
@@ -123,7 +123,7 @@ impl App {
         self.current_screen = screen;
         self.component = match self.current_screen {
             Screens::Home => Box::new(HomeComponent),
-            Screens::Projects => Box::new(ProjectsComponent::default())
+            Screens::Projects => Box::new(ProjectsComponent)
         }
     }
 

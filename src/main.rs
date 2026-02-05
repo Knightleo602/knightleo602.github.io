@@ -2,7 +2,7 @@ use crate::app::App;
 use ratatui::backend::Backend;
 use ratatui::Terminal;
 use ratzilla::backend::webgl2::WebGl2BackendOptions;
-use ratzilla::{CanvasBackend, DomBackend, SelectionMode, WebGl2Backend, WebRenderer};
+use ratzilla::{CanvasBackend, DomBackend, WebGl2Backend, WebRenderer};
 use std::cell::RefCell;
 use std::{io, rc::Rc};
 
