@@ -1,0 +1,13 @@
+[package]
+name = "knightleo602"
+version = "0.1.0"
+authors = ["Knight Leo <knightleo602@gmail.com>"]
+license = "MIT"
+edition = "2021"
+
+[dependencies]
+ratatui = { version = "0.30.0", default-features = false }
+color-eyre = "0.6.5"
+ratzilla = { version = "0.3.0" }
+strum = { version = "0.27.2", features = ["derive"] }
+tui-scrollview = "0.6.2"
