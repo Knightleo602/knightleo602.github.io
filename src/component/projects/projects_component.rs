@@ -8,7 +8,7 @@ use ratatui::Frame;
 type Project = (&'static str, &'static str, &'static str);
 
 const DESCRIPTION: &str = r#"
-These are a few of my favorite projects I have worked over the years, some may be very old, but I still really like them.
+These are a few of my favorite projects I have worked over the years, some may be very old, but there are still worth putting in this list.
 "#;
 
 const GUITARINO: Project = (
@@ -56,7 +56,7 @@ impl Component for ProjectsComponent {
         let layouts: [Rect; N_PROJECTS + 2] = Layout::default()
             .direction(Direction::Vertical)
             .constraints([
-                Constraint::Length(2),
+                Constraint::Length(4),
                 Constraint::Length(5),
                 Constraint::Length(4),
                 Constraint::Length(3),
