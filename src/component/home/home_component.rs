@@ -54,7 +54,7 @@ fn links_widget(frame: &mut Frame, area: Rect) {
         .constraints([Constraint::Percentage(50), Constraint::Percentage(50)])
         .spacing(Spacing::Overlap(1))
         .split(area);
-    link_label("Linkedin", "https://www.linkedin.com/in/leonardo-knight-516542239/", frame, layout[0]);
+    link_label("Linkedin", "https://www.linkedin.com/in/leonardo-matthew-knight-516542239", frame, layout[0]);
     link_label("Github", "https://github.com/Knightleo602", frame, layout[1]);
 }
 
