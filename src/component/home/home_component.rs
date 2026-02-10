@@ -9,7 +9,7 @@ use ratatui::Frame;
 const DESCRIPTION: &str = r#"
 Native Android Developer. Experience with Android Views, Compose, Kotlin Multiplatform, Kotlin and Java.
 
-Other tools include React, Rust, IOS, C++, Godot Game Engine and a few others.
+Other tools include React, Rust, iOS, C++, Godot Game Engine and a few others.
 "#;
 const EXPERIENCE: &str = r#"
 - Bachelor Degree in Computer Science - PUCPR (2021-2025)

@@ -8,7 +8,7 @@ use ratatui::Frame;
 type Project = (&'static str, &'static str, &'static str);
 
 const DESCRIPTION: &str = r#"
-These are a few of my favorite projects I have worked over the years, some may be very old, but there are still worth putting in this list.
+Below is a list with a few of my favorite side projects I have worked on:
 "#;
 
 const GUITARINO: Project = (
@@ -37,12 +37,12 @@ const DESEJO_DIVINO: Project = (
 
 const MINESWEEPER: Project = (
     " Minesweeper ",
-    "Classic Mineweeper game written in C with UI using GTK",
+    "Classic Minesweeper game written in C with UI using GTK",
     "https://github.com/TrabalhosPUCPR/MineSweeper"
 );
 
 const OTHERS: &str = r#"
-Check out other projects I have here:
+Check out other projects I've developed here:
 "#;
 
 const N_PROJECTS: usize = 5;
@@ -56,7 +56,7 @@ impl Component for ProjectsComponent {
         let layouts: [Rect; N_PROJECTS + 2] = Layout::default()
             .direction(Direction::Vertical)
             .constraints([
-                Constraint::Length(4),
+                Constraint::Length(3),
                 Constraint::Length(5),
                 Constraint::Length(4),
                 Constraint::Length(3),

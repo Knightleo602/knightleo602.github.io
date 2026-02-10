@@ -1,4 +1,6 @@
 use crate::app::App;
+#[cfg(feature = "debug")]
+use log::Level;
 use ratatui::backend::Backend;
 use ratatui::Terminal;
 use ratzilla::backend::webgl2::WebGl2BackendOptions;
@@ -11,9 +13,11 @@ mod app;
 mod component;
 pub mod events;
 pub mod input;
-
+mod effect_runner;
 
 fn main() -> io::Result<()> {
+    #[cfg(feature = "debug")]
+    console_log::init_with_level(Level::Debug).unwrap();
     let options = WebGl2BackendOptions::default()
         .enable_hyperlinks();
     match WebGl2Backend::new_with_options(options) {

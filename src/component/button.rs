@@ -1,16 +1,15 @@
 use crate::action::EventResult;
+use crate::component::util::center;
 use crate::component::Component;
 use ratatui::layout::Rect;
 use ratatui::text::Text;
 use ratatui::widgets::Block;
 use ratatui::Frame;
 use ratzilla::event::{MouseEvent, MouseEventKind};
-use crate::component::util::center;
+
+pub type TextButton<'a> = Button<'a, TextButtonContent>;
 
 pub trait ButtonContent {
-    fn set_is_hovered(&mut self, is_hovered: bool) {
-        let _ = is_hovered;
-    }
     fn on_click(&mut self) {}
     fn render(&mut self, frame: &mut Frame, area: Rect);
 }
@@ -27,13 +26,13 @@ pub struct Button<'a, B: ButtonContent> {
     position: (u32, u32),
     selected: bool,
     size: (u32, u32),
-    pub selected_block: Option<Block<'a>>,
-    pub default_block: Option<Block<'a>>,
-    pub hovered_block: Option<Block<'a>>,
+    selected_block: Block<'a>,
+    default_block: Block<'a>,
+    hovered_block: Block<'a>,
     pub content: B,
 }
 
-#[derive(Default, Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct TextButtonContent {
     pub text: String,
 }
@@ -48,37 +47,47 @@ impl Default for Button<'_, TextButtonContent> {
         Self::new(TextButtonContent::default())
     }
 }
-impl <'a> Button<'a, TextButtonContent> {
+impl<'a> Button<'a, TextButtonContent> {
     pub fn new_with_text(text: String) -> Self {
         let comp = TextButtonContent { text };
         Self::new(comp)
     }
 }
 
-impl <'a, B: ButtonContent> Button<'a, B> {
+impl<'a, B: ButtonContent> Button<'a, B> {
     pub fn new(content: B) -> Self {
         Self {
             hovered: false,
             selected: false,
             position: (0, 0),
             size: (0, 0),
-            default_block: None,
-            hovered_block: None,
-            selected_block: None,
+            default_block: Default::default(),
+            hovered_block: Default::default(),
+            selected_block: Default::default(),
             content,
         }
     }
-    pub fn set_hovered_block(mut self, block: Block<'a>) -> Self {
-        self.hovered_block = Some(block);
+    pub fn with_hovered_block(mut self, block: Block<'a>) -> Self {
+        self.hovered_block = block;
         self
     }
-    pub fn set_default_block(mut self, block: Block<'a>) -> Self {
-        self.default_block = Some(block);
+    pub fn with_default_block(mut self, block: Block<'a>) -> Self {
+        self.default_block = block;
         self
     }
-    pub fn set_selected_block(mut self, block: Block<'a>) -> Self {
-        self.default_block = Some(block);
+    pub fn with_selected_block(mut self, block: Block<'a>) -> Self {
+        self.selected_block = block;
         self
+    }
+    pub fn with_content(mut self, content: B) -> Self {
+        self.content = content;
+        self
+    }
+    pub fn select(&mut self) {
+        self.selected = true;
+    }
+    pub fn unselect(&mut self) {
+        self.selected = false;
     }
 }
 
@@ -87,13 +96,13 @@ impl<B: ButtonContent> Button<'_, B> {
         self.update_position(area.x as u32, area.y as u32);
         self.update_size((area.width as u32, area.height as u32));
     }
-    fn get_block(&'_ self) -> Option<&'_ Block<'_>> {
+    fn get_block(&'_ self) -> &Block<'_> {
         if self.selected {
-            self.selected_block.as_ref()
+            &self.selected_block
         } else if self.hovered {
-            self.hovered_block.as_ref()
+            &self.hovered_block
         } else {
-            self.default_block.as_ref()
+            &self.default_block
         }
     }
     pub fn update_position(&mut self, x: u32, y: u32) {
@@ -120,6 +129,7 @@ where
             MouseEventKind::Pressed => {
                 if self.hovered {
                     self.content.on_click();
+                    return EventResult::Clicked;
                 }
             }
             _ => {}
@@ -130,13 +140,9 @@ where
     fn render(&mut self, frame: &mut Frame, rect: Rect) {
         self.update(rect);
         let block = self.get_block();
-        if let Some(block) = block {
-            let area = block.inner(rect);
-            let center = center(area);
-            frame.render_widget(block, rect);
-            self.content.render(frame, center);
-        } else {
-            self.content.render(frame, rect);
-        }
+        let area = block.inner(rect);
+        let center = center(area);
+        frame.render_widget(block, rect);
+        self.content.render(frame, center);
     }
 }
