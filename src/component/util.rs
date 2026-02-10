@@ -42,13 +42,3 @@ pub fn create_link(url: &'_ str) -> Span<'_> {
         .fg(LINK_COLOR)
         .bold()
 }
-
-pub trait SelectableComponent {
-    fn selectable(self) -> Self;
-}
-
-impl<'a, T: Stylize<'a, T>> SelectableComponent for T {
-    fn selectable(self) -> Self {
-        self.light_yellow()
-    }
-}

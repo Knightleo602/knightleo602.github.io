@@ -7,8 +7,8 @@ use crate::component::Component;
 use crate::effect_runner::EffectRunner;
 use ratatui::layout::{Constraint, Direction, Flex, Layout};
 use ratatui::prelude::Rect;
-use ratatui::style::{Color, Style, Stylize};
-use ratatui::text::{Line, Text};
+use ratatui::style::{Color, Style};
+use ratatui::text::Text;
 use ratatui::widgets::{Block, BorderType, Borders};
 use ratatui::Frame;
 use ratzilla::event::{KeyCode, KeyEvent, MouseEvent};
@@ -18,7 +18,7 @@ use strum::{Display, EnumCount, EnumIter};
 
 pub const BG_COLOR: Color = Color::Rgb(19, 21, 27);
 pub const FG_COLOR: Color = Color::Rgb(200, 220, 255);
-const SELECTED_COLOR: Color = Color::Rgb(200, 200, 255);
+// const SELECTED_COLOR: Color = Color::Rgb(200, 200, 255);
 const UNSELECTED_COLOR: Color = Color::Rgb(120, 150, 200);
 pub(super) const LINK_COLOR: Color = Color::Rgb(102, 138, 204);
 
@@ -219,16 +219,6 @@ impl App {
 }
 
 impl Screens {
-    fn title(self, selected: Screens) -> Line<'static> {
-        let line = Line::raw(self.to_string())
-            .centered();
-        if self == selected {
-            line.italic()
-        } else {
-            line
-        }
-    }
-
     fn height(self) -> u16 {
         match self {
             Screens::Home => 22,

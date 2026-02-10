@@ -79,10 +79,10 @@ impl<'a, B: ButtonContent> Button<'a, B> {
         self.selected_block = block;
         self
     }
-    pub fn with_content(mut self, content: B) -> Self {
-        self.content = content;
-        self
-    }
+    // pub fn with_content(mut self, content: B) -> Self {
+    //     self.content = content;
+    //     self
+    // }
     pub fn select(&mut self) {
         self.selected = true;
     }
