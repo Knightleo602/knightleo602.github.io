@@ -1,3 +1,10 @@
-/target
-/dist
-/pkg
+.DS_Store
+
+# LaTeX build output; the published CV lives in site/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/portfolio.pdf

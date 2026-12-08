@@ -1,0 +1,168 @@
+% Portfolio of Leonardo Matthew Knight
+% Compile with: pdflatex portfolio.tex
+% Anything in red (\todo{...}) is a placeholder to fill in or remove.
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Colours ----------
+\definecolor{accent}{HTML}{2E5E8C}
+\definecolor{muted}{HTML}{5F6B76}
+\definecolor{todo}{HTML}{C0392B}
+
+% ---------- Helpers ----------
+\newcommand{\todo}[1]{\textcolor{todo}{[#1]}}
+\newcommand{\link}[2]{\href{#1}{\textcolor{accent}{#2}}}
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[{\color{accent}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\setlist[itemize]{leftmargin=1.2em, itemsep=2pt, topsep=3pt, label=\textcolor{accent}{\small$\bullet$}}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+% Job / education entry: {title}{organisation}{dates}
+\newcommand{\entry}[3]{%
+  \textbf{#1} \hfill \textcolor{muted}{#3}\\
+  \textcolor{muted}{#2}\par\smallskip}
+
+% Project entry: {name}{stack}{link}
+\newcommand{\project}[3]{%
+  \textbf{#1} \hfill \textcolor{muted}{\small #2}\\
+  \ifx&#3&\else{\small #3}\\\fi}
+
+\begin{document}
+
+% ================= Header =================
+\begin{center}
+  {\Huge\bfseries Leonardo Matthew Knight}\\[4pt]
+  {\large\color{accent} Native Android Developer}\\[6pt]
+  \textcolor{muted}{Brazil \,$\cdot$\, Authorized to work in the US}
+  \quad$\cdot$\quad \link{mailto:knightleo602@gmail.com}{knightleo602@gmail.com}
+  \quad$\cdot$\quad \link{https://github.com/Knightleo602}{github.com/Knightleo602}\\[2pt]
+  \link{https://www.linkedin.com/in/leonardo-matthew-knight-516542239}{linkedin.com/in/leonardo-matthew-knight-516542239}
+  \quad$\cdot$\quad \link{https://knightleo602.github.io}{knightleo602.github.io}
+\end{center}
+
+% ================= About =================
+\section*{About}
+Native Android developer with experience in Android Views, Jetpack Compose,
+Kotlin Multiplatform, Kotlin and Java, plus some iOS experience. Beyond mobile,
+I work with React, Rust, C++ and the Godot game engine, and I enjoy building side projects, from
+terminal tools in Rust to games on Arduino. I also make agentic AI tools part of my
+everyday development workflow.
+I am looking for an Android developer role, remote or on-site.
+
+% ================= Experience =================
+\section*{Experience}
+
+\entry{Software Engineer I}{Bradesco}{Oct 2024 -- Present}
+\begin{itemize}
+  \item Hired directly by Bradesco to keep developing the Bradesco Cartões PJ
+        Android app.
+  \item Integrated Samsung Wallet, letting users add their card to Samsung
+        Wallet from the app or activate a card already added there.
+  \item Built the Android side of the app's Open Finance integration and worked on
+        major refactors of the home screen.
+  \item Worked on technical improvements such as the team's migration to
+        GitHub, plus smaller features.
+\end{itemize}
+\medskip
+
+\entry{Android Developer}{Visionnaire, service provider for Bradesco}{Jul 2023 -- Oct 2024}
+\begin{itemize}
+  \item Built the Android side of a major refactor of the Bradesco Cartões PJ
+        login, adding stronger security such as facial biometrics, risk
+        checks and two-factor authentication.
+  \item Shipped features such as a full bank statement view and took part in
+        migrating the app from Java to Kotlin.
+  \item Joined through a six-month Android training program run by Visionnaire,
+        Bradesco and PUCPR (finished Dec 2022), placing first in my group
+        with the PuppyCode app.
+\end{itemize}
+
+% ================= Featured projects =================
+\section*{Featured Projects}
+
+\project{Knight Launcher}{Kotlin $\cdot$ Compose $\cdot$ Cloudflare Workers $\cdot$ Astro}{}
+\begin{itemize}
+  \item Android home launcher for gaming devices that organizes the whole game
+        library in one place, available on Google Play.
+  \item Launches games straight into emulators such as RetroArch, Dolphin,
+        PPSSPP, DuckStation, melonDS and Citra through deep links.
+  \item Game metadata and artwork from IGDB, as an official IGDB partner,
+        served through my own backend on Cloudflare Workers with shared caching, plus a landing page built with Astro.
+  \item Built with Jetpack Compose and Material 3 on a multi-module architecture
+        with its own design system; free with a one-time premium unlock.
+\end{itemize}
+\medskip
+
+\project{Bradesco Cartões PJ}{Kotlin $\cdot$ Java $\cdot$ Views $\cdot$ Compose}{}
+\begin{itemize}
+  \item Bradesco's native Android app for business card customers, where I
+        was a major contributor across my time at Visionnaire and Bradesco.
+  \item Highlights include the login security refactor, Samsung Wallet and
+        Open Finance integrations, and the Java to Kotlin migration.
+  \item Built with MVVM, Dagger Hilt and Retrofit.
+  \item Also shipped a feature on the app's iOS version, in Swift and UIKit.
+\end{itemize}
+
+% ================= Side projects =================
+\section*{Side Projects}
+
+\project{Texti}{Rust}{\link{https://github.com/Knightleo602/texti}{github.com/Knightleo602/texti}}
+A simple terminal text editor written in Rust.
+\medskip
+
+\project{Rust TicTacToe}{Rust}{\link{https://github.com/TrabalhosPUCPR/Rust-TicTacToe}{github.com/TrabalhosPUCPR/Rust-TicTacToe}}
+Terminal Tic-Tac-Toe with an unbeatable AI that can play against itself and on
+boards of any size.
+\medskip
+
+\project{Guitarino}{C++ $\cdot$ Arduino}{\link{https://github.com/Knightleo602/Guitarino}{github.com/Knightleo602/Guitarino}}
+My first big project: a rhythm game on Arduino where you press the button at
+the right moment as the notes arrive.
+\medskip
+
+\project{PuppyCode}{Java $\cdot$ Android}{\link{https://github.com/TrabalhosPUCPR/PuppyCode}{github.com/TrabalhosPUCPR/PuppyCode}}
+App to view and create courses about the Python programming language.
+\medskip
+
+\project{Desejo Divino}{Java $\cdot$ Swing}{\link{https://github.com/TrabalhosPUCPR/RPGRoguelike}{github.com/TrabalhosPUCPR/RPGRoguelike}}
+A roguelike RPG text game with a Java Swing UI.
+\medskip
+
+\project{Minesweeper}{C $\cdot$ GTK}{\link{https://github.com/TrabalhosPUCPR/MineSweeper}{github.com/TrabalhosPUCPR/MineSweeper}}
+Classic Minesweeper written in C with a GTK interface.
+
+% ================= Skills =================
+\section*{Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+  \textbf{Mobile}    & Android (Views, Jetpack Compose), Kotlin Multiplatform \\
+  \textbf{iOS}       & Swift, UIKit with programmatic views \\
+  \textbf{Languages} & Kotlin, Java, Rust, C, C++, JavaScript/TypeScript \\
+  \textbf{Web}       & React, Astro, Node.js, Tauri \\
+  \textbf{Cloud}     & Cloudflare Workers, D1, KV, Durable Objects and R2 \\
+  \textbf{AI tooling} & Agentic development with Claude Code, Cursor, GitHub Copilot and Gemini; multi-agent workflows and MCP servers \\
+  \textbf{Other}     & Godot, Arduino, Git \\
+\end{tabularx}
+
+% ================= Education =================
+\section*{Education}
+\entry{Bachelor's Degree in Computer Science}{Pontifícia Universidade Católica do Paraná (PUCPR)}{2021 -- 2024}
+
+\section*{Languages}
+Portuguese (native) \quad$\cdot$\quad English (native or bilingual)
+
+\end{document}
