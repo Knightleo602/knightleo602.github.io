@@ -1,168 +1,115 @@
-% Portfolio of Leonardo Matthew Knight
-% Compile with: pdflatex portfolio.tex
-% Anything in red (\todo{...}) is a placeholder to fill in or remove.
+% Resume of Leonardo Matthew Knight
+% Compile with: pdflatex portfolio.tex   (US Letter, one page)
 
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,letterpaper]{article}
 
-\usepackage[margin=1.8cm]{geometry}
+\usepackage[hmargin=0.55in,vmargin=0.42in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage[scaled]{helvet}
 \renewcommand{\familydefault}{\sfdefault}
+\linespread{1.0}
+\usepackage{microtype}
+\DisableLigatures[f]{encoding = *, family = *} % keep fi/fl as plain letters for ATS parsers
 \usepackage{xcolor}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{tabularx}
 \usepackage[hidelinks]{hyperref}
+\pdfgentounicode=1
+\input{glyphtounicode}
 
-% ---------- Colours ----------
 \definecolor{accent}{HTML}{2E5E8C}
 \definecolor{muted}{HTML}{5F6B76}
-\definecolor{todo}{HTML}{C0392B}
 
-% ---------- Helpers ----------
-\newcommand{\todo}[1]{\textcolor{todo}{[#1]}}
 \newcommand{\link}[2]{\href{#1}{\textcolor{accent}{#2}}}
+\newcommand{\sep}{\enspace|\enspace}
 
-\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[{\color{accent}\titlerule[0.8pt]}]
-\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[{\color{accent}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
 
-\setlist[itemize]{leftmargin=1.2em, itemsep=2pt, topsep=3pt, label=\textcolor{accent}{\small$\bullet$}}
+\setlist[itemize]{leftmargin=1.1em, itemsep=2pt, parsep=0pt, topsep=2.5pt, label=\textcolor{accent}{\small$\bullet$}}
 \setlength{\parindent}{0pt}
 \pagestyle{empty}
 
-% Job / education entry: {title}{organisation}{dates}
+% \entry{title}{org}{dates}
 \newcommand{\entry}[3]{%
   \textbf{#1} \hfill \textcolor{muted}{#3}\\
-  \textcolor{muted}{#2}\par\smallskip}
+  \textcolor{muted}{#2}\par\vspace{1pt}}
 
-% Project entry: {name}{stack}{link}
-\newcommand{\project}[3]{%
-  \textbf{#1} \hfill \textcolor{muted}{\small #2}\\
-  \ifx&#3&\else{\small #3}\\\fi}
+% \project{name}{stack}
+\newcommand{\project}[2]{%
+  \textbf{#1} \hfill \textcolor{muted}{\small #2}\par}
 
 \begin{document}
 
-% ================= Header =================
 \begin{center}
-  {\Huge\bfseries Leonardo Matthew Knight}\\[4pt]
-  {\large\color{accent} Native Android Developer}\\[6pt]
-  \textcolor{muted}{Brazil \,$\cdot$\, Authorized to work in the US}
-  \quad$\cdot$\quad \link{mailto:knightleo602@gmail.com}{knightleo602@gmail.com}
-  \quad$\cdot$\quad \link{https://github.com/Knightleo602}{github.com/Knightleo602}\\[2pt]
-  \link{https://www.linkedin.com/in/leonardo-matthew-knight-516542239}{linkedin.com/in/leonardo-matthew-knight-516542239}
-  \quad$\cdot$\quad \link{https://knightleo602.github.io}{knightleo602.github.io}
+  {\LARGE\bfseries Leonardo Matthew Knight}\\[3pt]
+  {\large\color{accent} Native Android Developer}\\[3pt]
+  Authorized to work in the US\sep Open to relocation \& remote\\[2pt]
+  \small
+  \link{mailto:knightleo602@gmail.com}{knightleo602@gmail.com}\sep
+  \link{https://github.com/Knightleo602}{github.com/Knightleo602}\sep
+  \link{https://www.linkedin.com/in/leonardo-matthew-knight-516542239}{linkedin.com/in/leonardo-matthew-knight-516542239}\sep
+  \link{https://knightleo602.github.io}{knightleo602.github.io}
 \end{center}
 
-% ================= About =================
 \section*{About}
-Native Android developer with experience in Android Views, Jetpack Compose,
-Kotlin Multiplatform, Kotlin and Java, and some iOS. Beyond mobile,
-I work with React, Rust, C++ and the Godot game engine, and I enjoy building side projects, from
-terminal tools in Rust to games on Arduino. I also use agentic AI tools in my
-everyday development work.
-I am looking for an Android developer role, remote or on-site.
+Native Android developer experienced in Android Views, Jetpack Compose, Kotlin Multiplatform, Kotlin, and Java, plus iOS (Swift/UIKit).
+Beyond mobile, I work with React, Rust, C++, Godot, and agentic AI workflows.
+Currently based in Brazil, authorized to work in the US with no sponsorship required, and open to relocating. Seeking Android engineering roles (on-site, hybrid, or remote).
 
-% ================= Experience =================
 \section*{Experience}
 
-\entry{Software Engineer I}{Bradesco}{Oct 2024 -- Present}
+\entry{Software Engineer I}{Bradesco, one of Latin America's largest financial institutions}{Oct 2024 -- Present}
 \begin{itemize}
-  \item Hired directly by Bradesco to keep developing the Bradesco Cartões PJ
-        Android app.
-  \item Integrated Samsung Wallet, so users can add their card to it from the
-        app or activate a card they already added there.
-  \item Built the Android side of the app's Open Finance integration and worked on
-        major refactors of the home screen.
-  \item Worked on technical improvements such as the team's migration to
-        GitHub, plus smaller features.
+  \item Converted from vendor contractor at Visionnaire to full-time Software Engineer I at Bradesco to continue developing the Bradesco Cartões PJ commercial card Android app.
+  \item Delivered major features, including Samsung Wallet provisioning and activation for business cardholders and the Android client side of the app's Open Finance integration.
+  \item Executed major refactors of the home screen architecture and contributed to platform and workflow improvements, including the team's GitHub migration.
 \end{itemize}
-\medskip
+\vspace{4pt}
 
-\entry{Android Developer}{Visionnaire, service provider for Bradesco}{Jul 2023 -- Oct 2024}
+\entry{Android Developer}{Visionnaire (contractor for Bradesco)}{Jul 2023 -- Oct 2024}
 \begin{itemize}
-  \item Built the Android side of a major refactor of the Bradesco Cartões PJ
-        login, adding stronger security such as facial biometrics, risk
-        checks and two-factor authentication.
-  \item Shipped features such as a full bank statement view and took part in
-        migrating the app from Java to Kotlin.
-  \item Joined through a six-month Android training program run by Visionnaire,
-        Bradesco and PUCPR (finished Dec 2022), placing first in my group
-        with the PuppyCode app.
+  \item Built core features for Bradesco Cartões PJ, including the Android side of a major authentication refactor (facial biometrics, risk checks, and two-factor authentication) and a full bank statement view, while helping migrate the legacy Java codebase to Kotlin.
+  \item Selected through a six-month Android engineering training program run by Visionnaire, Bradesco, and PUCPR (completed Dec 2022), finishing first in my cohort with the PuppyCode app.
 \end{itemize}
 
-% ================= Featured projects =================
 \section*{Featured Projects}
 
-\project{Knight Launcher}{Kotlin $\cdot$ Compose $\cdot$ Cloudflare Workers $\cdot$ Astro}{}
+\project{Knight Launcher \sep \link{https://knight-launcher.com}{knight-launcher.com}}{Kotlin, Jetpack Compose, Cloudflare, Astro}
 \begin{itemize}
-  \item Android home launcher for gaming devices that organizes the whole game
-        library in one place. Free on Google Play, with a one-time premium unlock.
-  \item Launches games straight into emulators such as RetroArch, Dolphin,
-        PPSSPP, DuckStation, melonDS and Citra through deep links.
-  \item Gets game metadata and artwork from IGDB, as an official IGDB partner,
-        through my own backend on Cloudflare Workers with shared caching.
-  \item Built with Jetpack Compose and Material 3 on a multi-module architecture
-        with its own design system. The landing page uses Astro.
+  \item Native Android home launcher for gaming devices on Google Play (free with a one-time premium unlock) that unifies a user's entire game library in one interface.
+  \item Cloudflare backend with shared caching that serves game metadata and artwork.
+  \item Multi-module Jetpack Compose codebase with a custom design system, plus an Astro landing page.
 \end{itemize}
-\medskip
+\vspace{4pt}
 
-\project{Bradesco Cartões PJ}{Kotlin $\cdot$ Java $\cdot$ Views $\cdot$ Compose}{}
+\project{Bradesco Cartões PJ}{Kotlin, Java, Android Views, Jetpack Compose, MVVM}
 \begin{itemize}
-  \item Bradesco's native Android app for business card customers. I was a
-        major contributor to it throughout my time at Visionnaire and Bradesco.
-  \item Highlights include the login security refactor, Samsung Wallet and
-        Open Finance integrations, and the Java to Kotlin migration.
-  \item Built with MVVM, Dagger Hilt and Retrofit.
-  \item Also shipped a feature on the app's iOS version, in Swift and UIKit.
+  \item Core Android contributor to Bradesco's production commercial card app across Visionnaire and Bradesco, built on MVVM with Android Views and Jetpack Compose.
+  \item Work spanning biometric/2FA login security, Samsung Wallet, Open Finance, the Java-to-Kotlin migration, and a production feature on the companion iOS app in Swift and UIKit.
 \end{itemize}
 
-% ================= Side projects =================
 \section*{Side Projects}
+\begin{itemize}
+  \item \textbf{Texti} (Rust, \link{https://github.com/Knightleo602/texti}{github.com/Knightleo602/texti}): Terminal text editor written in Rust.
+  \item \textbf{Rust TicTacToe} (Rust, \link{https://github.com/TrabalhosPUCPR/Rust-TicTacToe}{github.com/TrabalhosPUCPR/Rust-TicTacToe}): Unbeatable AI Tic-Tac-Toe with self-play and any board size.
+  \item \textbf{Guitarino} (C++, Arduino, \link{https://github.com/Knightleo602/Guitarino}{github.com/Knightleo602/Guitarino}): Hardware rhythm game on Arduino with real-time note timing.
+\end{itemize}
 
-\project{Texti}{Rust}{\link{https://github.com/Knightleo602/texti}{github.com/Knightleo602/texti}}
-A simple terminal text editor written in Rust.
-\medskip
-
-\project{Rust TicTacToe}{Rust}{\link{https://github.com/TrabalhosPUCPR/Rust-TicTacToe}{github.com/TrabalhosPUCPR/Rust-TicTacToe}}
-Terminal Tic-Tac-Toe with an unbeatable AI that can play against itself and on
-boards of any size.
-\medskip
-
-\project{Guitarino}{C++ $\cdot$ Arduino}{\link{https://github.com/Knightleo602/Guitarino}{github.com/Knightleo602/Guitarino}}
-My first big project: a rhythm game on Arduino where you press the button at
-the right moment as the notes arrive.
-\medskip
-
-\project{PuppyCode}{Java $\cdot$ Android}{\link{https://github.com/TrabalhosPUCPR/PuppyCode}{github.com/TrabalhosPUCPR/PuppyCode}}
-App to view and create courses about the Python programming language.
-\medskip
-
-\project{Desejo Divino}{Java $\cdot$ Swing}{\link{https://github.com/TrabalhosPUCPR/RPGRoguelike}{github.com/TrabalhosPUCPR/RPGRoguelike}}
-A roguelike RPG text game with a Java Swing UI.
-\medskip
-
-\project{Minesweeper}{C $\cdot$ GTK}{\link{https://github.com/TrabalhosPUCPR/MineSweeper}{github.com/TrabalhosPUCPR/MineSweeper}}
-Classic Minesweeper written in C with a GTK interface.
-
-% ================= Skills =================
 \section*{Skills}
 \begin{tabularx}{\linewidth}{@{}l X@{}}
-  \textbf{Mobile}    & Android (Views, Jetpack Compose), Kotlin Multiplatform \\
-  \textbf{iOS}       & Swift, UIKit with programmatic views \\
-  \textbf{Languages} & Kotlin, Java, Rust, C, C++, JavaScript/TypeScript \\
-  \textbf{Web}       & React, Astro, Node.js, Tauri \\
-  \textbf{Cloud}     & Cloudflare Workers, D1, KV, Durable Objects and R2 \\
-  \textbf{AI tooling} & Agentic development with Claude Code, Cursor, GitHub Copilot and Gemini; multi-agent workflows and MCP servers \\
-  \textbf{Other}     & Godot, Arduino, Git \\
+  \textbf{Mobile}      & Android (Jetpack Compose, Android Views, MVVM, multi-module), Kotlin Multiplatform, iOS (Swift, UIKit) \\
+  \textbf{Programming} & Kotlin, Java, Rust, C, C++, JavaScript/TypeScript \\
+  \textbf{Web \& Cloud} & React, Astro, Node.js, Tauri, Cloudflare \\
+  \textbf{AI Tooling}  & Agentic workflows with Claude Code, Cursor, GitHub Copilot, and Gemini; multi-agent systems and MCP servers \\
+  \textbf{Other}       & Godot, Arduino, Git, GitHub \\
+  \textbf{Languages}   & English (native or bilingual), Portuguese (native) \\
 \end{tabularx}
 
-% ================= Education =================
 \section*{Education}
-\entry{Bachelor's Degree in Computer Science}{Pontifícia Universidade Católica do Paraná (PUCPR)}{2021 -- 2024}
-
-\section*{Languages}
-Portuguese (native) \quad$\cdot$\quad English (native or bilingual)
+\textbf{Bachelor's Degree in Computer Science}, Pontifícia Universidade Católica do Paraná (PUCPR) \hfill \textcolor{muted}{2021 -- 2024}
 
 \end{document}

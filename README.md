@@ -9,7 +9,7 @@ To preview locally:
 python3 -m http.server --directory site
 ```
 
-The visuals follow the KnightLauncher design system (Default preset colours, type scale and
+The visuals follow the KnightLauncher design system (Default preset colors, type scale and
 focus ring).
 
 `portfolio.tex` is the LaTeX source of the CV, and the site's content comes from it. After editing it, run
