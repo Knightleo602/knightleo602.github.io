@@ -12,9 +12,9 @@ python3 -m http.server --directory site
 The visuals follow the KnightLauncher design system (Default preset colours, type scale and
 focus ring).
 
-`portfolio.tex` is the LaTeX source of the CV the site's content comes from. After editing it, run
-`tectonic portfolio.tex` (or `pdflatex`) and copy the PDF to `site/Leonardo-Matthew-Knight-CV.pdf`, the site's
-download.
+`portfolio.tex` is the LaTeX source of the CV, and the site's content comes from it. After editing it, run
+`tectonic portfolio.tex` (or `pdflatex`) and copy the PDF to `site/Leonardo-Matthew-Knight-CV.pdf`, which the
+site offers as a download.
 
 ## License
 
