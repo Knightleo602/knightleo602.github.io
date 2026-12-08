@@ -69,6 +69,7 @@
 /* Skills can fit the viewport while other tabs scroll; this keeps the layout from jumping sideways. */
 html {
   scrollbar-gutter: stable;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
