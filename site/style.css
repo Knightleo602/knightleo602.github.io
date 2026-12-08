@@ -27,7 +27,7 @@
   --on-surface: #eaeaea;
   --on-surface-variant: #cacaca;
   --primary: #f5f5f5;
-  --outline: #767676;
+  --outline: #7c7c7c;
   --outline-variant: #3b3b3b;
   --blue: #82aaff;
   --green: #c3e88d;
@@ -66,6 +66,11 @@
   display: none !important;
 }
 
+/* Skills can fit the viewport while other tabs scroll; this keeps the layout from jumping sideways. */
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   background: var(--surface);
@@ -95,18 +100,38 @@ ul {
 .page {
   max-width: 76rem;
   margin: 0 auto;
-  padding: 72px 48px 96px;
+  /* Shrinks on short screens so it alone never makes the page scroll. */
+  --pad-y: clamp(40px, 7vh, 72px);
+  padding: var(--pad-y) 48px;
   display: grid;
   grid-template-columns: minmax(17rem, 22rem) minmax(0, 46rem);
   justify-content: space-between;
   gap: 80px;
 }
 
+/* The profile sticks only where all of it fits: ~724px tall at full size, ~682px compact. */
 @media (min-width: 901px) and (min-height: 760px) {
+  /* Firefox on macOS still rubber-bands this page upward when nothing scrolls. */
+  html {
+    overscroll-behavior-y: none;
+  }
   .profile {
     position: sticky;
-    top: 72px;
+    top: var(--pad-y);
     align-self: start;
+    /* Out of the row height, so the page scrolls only when the tab content needs it. */
+    height: 0;
+  }
+}
+
+@media (min-width: 901px) and (760px <= height < 820px) {
+  .avatar {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 16px;
+  }
+  .about {
+    margin-top: 28px;
   }
 }
 
@@ -116,6 +141,14 @@ ul {
     gap: 48px;
     padding: 40px 24px 80px;
   }
+}
+
+.avatar {
+  display: block;
+  margin-bottom: 24px;
+  border: 1px solid var(--outline-variant);
+  border-radius: 50%;
+  background: var(--surface-container);
 }
 
 h1 {
@@ -138,12 +171,11 @@ h1 {
 
 .links {
   display: flex;
-  gap: 4px;
-  margin: 20px 0 0 -8px;
+  margin: 18px 0 0 -10px;
 }
 
 .about {
-  margin-top: 40px;
+  margin-top: 38px;
   color: var(--on-surface-variant);
 }
 
@@ -419,6 +451,12 @@ html:not(.js) .panel + .panel {
   color: var(--on-surface-variant);
 }
 
+/* One box per link, with room in the gaps for its focus ring. */
+.more a {
+  display: inline-block;
+  margin-inline: 2px;
+}
+
 /* Skills. */
 .skills > div {
   display: grid;
@@ -460,9 +498,9 @@ a {
 .links a {
   display: grid;
   place-items: center;
-  min-width: 40px;
-  height: 40px;
-  padding: 0 8px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
   border-radius: 8px;
   color: var(--outline);
   text-decoration: none;
@@ -519,6 +557,8 @@ a:focus-visible {
 
 .links a:focus-visible,
 .side a:focus-visible,
+.site-link:focus-visible,
+.more a:focus-visible,
 .tabs button:focus-visible {
   position: relative;
   z-index: 1;
@@ -527,6 +567,8 @@ a:focus-visible {
 
 .links a:focus-visible::after,
 .side a:focus-visible::after,
+.site-link:focus-visible::after,
+.more a:focus-visible::after,
 .tabs button:focus-visible::after {
   content: "";
   position: absolute;
@@ -566,6 +608,16 @@ a:focus-visible {
   border-radius: 6px;
 }
 
+.site-link:focus-visible::after {
+  inset: -4px -8px;
+  border-radius: 8px;
+}
+
+.more a:focus-visible::after {
+  inset: -3px;
+  border-radius: 6px;
+}
+
 @keyframes comet {
   to {
     --comet: 360deg;
@@ -582,6 +634,8 @@ a:focus-visible {
   }
   .links a:focus-visible::after,
   .side a:focus-visible::after,
+  .site-link:focus-visible::after,
+  .more a:focus-visible::after,
   .tabs button:focus-visible::after {
     animation: none;
     background: var(--focus-primary);

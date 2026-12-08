@@ -12,6 +12,23 @@ function placeIndicator() {
   tablist.style.setProperty("--indicator-w", `${tab.offsetWidth}px`);
 }
 
+// At a fractional offset text renders softer and slightly shifted, so a smoothly eased slide visibly
+// sharpens when it stops. Each keyframe here holds a whole device pixel, timed as a quadratic ease-out.
+function slideIn(panel, distance) {
+  const steps = Math.max(1, Math.round(Math.abs(distance) * devicePixelRatio));
+  const frames = [];
+  for (let i = 0; i <= steps; i++) {
+    const left = 1 - i / steps;
+    frames.push({
+      offset: 1 - Math.sqrt(left),
+      easing: "steps(1, end)",
+      opacity: 1 - left * left,
+      transform: `translateX(${distance * left}px)`,
+    });
+  }
+  panel.animate(frames, { duration: 240, delay: 80, fill: "backwards" });
+}
+
 function select(index, { focus = false, byUser = false } = {}) {
   const previous = panels[current];
   const direction = Math.sign(index - current);
@@ -40,16 +57,11 @@ function select(index, { focus = false, byUser = false } = {}) {
     ],
     { duration: 100, fill: "forwards" },
   ).onfinish = () => {
-    previous.hidden = true;
+    // The finish event can arrive after this panel was selected again.
+    previous.hidden = previous !== panels[current];
     previous.inert = false;
   };
-  panels[index].animate(
-    [
-      { opacity: 0, transform: `translateX(${direction * 24}px)` },
-      { opacity: 1, transform: "none" },
-    ],
-    { duration: 240, delay: 80, fill: "backwards", easing: "cubic-bezier(0.2, 0, 0, 1)" },
-  );
+  slideIn(panels[index], direction * 24);
 }
 
 tabs.forEach((tab, i) => {
@@ -73,5 +85,7 @@ select(Math.max(0, panels.findIndex((panel) => hashOf(panel) === location.hash))
 const observer = new ResizeObserver(placeIndicator);
 observer.observe(tablist);
 tabs.forEach((tab) => observer.observe(tab));
-// Slide only on user changes, not into the first position.
-requestAnimationFrame(() => requestAnimationFrame(() => tablist.classList.add("animated")));
+// Slide only on user changes, not into the first position or when the web font changes tab widths.
+document.fonts.ready.then(() =>
+  requestAnimationFrame(() => requestAnimationFrame(() => tablist.classList.add("animated"))),
+);
