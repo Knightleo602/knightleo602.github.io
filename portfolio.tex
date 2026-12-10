@@ -1,24 +1,38 @@
 % Resume of Leonardo Matthew Knight
-% Compile with: pdflatex portfolio.tex   (US Letter, one page)
+% Compile with: tectonic portfolio.tex or pdflatex portfolio.tex   (US Letter, one page)
 
 \documentclass[10pt,letterpaper]{article}
 
 \usepackage[hmargin=0.55in,vmargin=0.42in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage[scaled]{helvet}
+\usepackage{iftex}
+\ifpdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \usepackage[scaled]{helvet}
+  \usepackage{microtype}
+  \DisableLigatures[f]{encoding = *, family = *} % keep fi/fl as plain letters for ATS parsers
+  \pdfgentounicode=1
+  \input{glyphtounicode}
+\else
+  \usepackage{fontspec}
+  \setsansfont{texgyreheros}[
+    Extension=.otf,
+    UprightFont=*-regular,
+    BoldFont=*-bold,
+    ItalicFont=*-italic,
+    BoldItalicFont=*-bolditalic,
+    Scale=0.94,
+    Ligatures={TeX,NoCommon}
+  ]
+\fi
 \renewcommand{\familydefault}{\sfdefault}
 \linespread{1.0}
-\usepackage{microtype}
-\DisableLigatures[f]{encoding = *, family = *} % keep fi/fl as plain letters for ATS parsers
 \usepackage{xcolor}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{tabularx}
 \usepackage[hidelinks]{hyperref}
-\pdfgentounicode=1
-\input{glyphtounicode}
 
 \definecolor{accent}{HTML}{2E5E8C}
 \definecolor{muted}{HTML}{5F6B76}
@@ -31,6 +45,7 @@
 
 \setlist[itemize]{leftmargin=1.1em, itemsep=2pt, parsep=0pt, topsep=2.5pt, label=\textcolor{accent}{\small$\bullet$}}
 \setlength{\parindent}{0pt}
+\hyphenpenalty=10000
 \pagestyle{empty}
 
 % \entry{title}{org}{dates}
@@ -52,7 +67,7 @@
   \link{mailto:knightleo602@gmail.com}{knightleo602@gmail.com}\sep
   \link{https://github.com/Knightleo602}{github.com/Knightleo602}\sep
   \link{https://www.linkedin.com/in/leonardo-matthew-knight-516542239}{linkedin.com/in/leonardo-matthew-knight-516542239}\sep
-  \link{https://knightleo602.github.io}{knightleo602.github.io}
+  \link{https://leoknight.dev/}{leoknight.dev}
 \end{center}
 
 \section*{About}
